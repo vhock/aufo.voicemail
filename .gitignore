@@ -3,3 +3,7 @@
 # Supabase CLI local cache (contains pooler URL with DB password)
 supabase/.temp/
 supabase/.branches/
+
+# Voicemail recordings (personal data) must never be committed
+voicemails/
+*.wav
