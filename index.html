@@ -256,6 +256,12 @@
         .instructions h2 { font-size: 1.2rem; margin-bottom: .9rem; }
         .instructions ul { padding-left: 1.25rem; color: var(--text); line-height: 1.75; }
         .instructions ul li { margin-bottom: .55rem; }
+        .instructions ul li.greeting-note {
+            list-style: none; margin: 0 0 .9rem -1.25rem;
+            background: var(--warn-bg); border-left: 4px solid var(--warn-line);
+            padding: .7rem 1rem; border-radius: var(--radius-sm); color: var(--warn-ink);
+        }
+        .greeting-note q { font-style: italic; }
         .finish { max-width: var(--form-maxw); margin: 1.75rem auto 0; }
         .finish-warning {
             display: none; margin-top: .9rem; text-align: center;
@@ -566,8 +572,9 @@
                 <li data-i18n="i10">Describe any <strong>other features</strong> you notice - furniture, windows, curtains, appliances, etc.</li>
                 <li data-i18n="i11"><strong>After describing the room, walk around and listen for yourself - do you notice spots where the acoustics change?</strong> Try standing close to a wall, in a corner, in the middle of the room, or next to a hard surface, and <strong>narrate what you are doing and what you hear</strong> (e.g. "I'm walking to the wall now - it sounds different here", "in the corner it feels narrower"). Then, if the room has doors or windows, open or close them, say out loud what you did (e.g. "I just opened the window", "I just closed the door"), and <strong>walk around the room again</strong> while describing how it sounds now. <strong>Don't worry if you can't put the change into acoustic terms</strong> - saying "it sounds the same" or "it sounds different" is perfectly fine.</li>
                 <li data-i18n="i12"><strong>Talking for about 1-2 minutes is the core of the experiment.</strong> If your room description doesn't fill the full time, just keep talking about anything - the weather, your favorite dish, or simply read aloud from this page. The important thing is to keep speaking naturally.</li>
-                <li data-i18n="iGreeting">When you call, you will first hear a <strong>standard mailbox greeting</strong>. That is expected - you have reached the right number. Wait until the greeting has finished, then start speaking.</li>
-                <li data-i18n="i13">Once you have read and understood all of the above, <strong>call the following number</strong> to leave your first voicemail: <a class="phone" href="tel:+4915757780673">+49 15757780673</a>After hanging up, move to the next room and call the same number again.</li>
+                <li data-i18n="i13">Once you have read and understood all of the above, <strong>call the following number</strong> to leave your first voicemail: <a class="phone" href="tel:+4915757780673">+49 15757780673</a></li>
+                <li class="greeting-note" data-i18n="iGreeting">☎️ <strong>When you call, you will first hear a standard mailbox greeting</strong>, e.g. <q>The person you are trying to reach is not available …</q>. That is expected - you have reached the right number. <strong>Wait until the greeting has finished, then start speaking.</strong></li>
+                <li data-i18n="i14">After hanging up, move to the next room and call the same number again.</li>
             </ul>
             <p data-i18n="instructionsExamplesHint" class="examples-hint">↑ See the example voicemails in the introduction at the top of the page.</p>
 
@@ -837,8 +844,9 @@
                 i10: 'Describe any <strong>other features</strong> you notice - furniture, windows, curtains, appliances, etc.',
                 i11: '<strong>After describing the room, walk around and listen for yourself - do you notice spots where the acoustics change?</strong> Try standing close to a wall, in a corner, in the middle of the room, or next to a hard surface, and <strong>narrate what you are doing and what you hear</strong> (e.g. "I\'m walking to the wall now - it sounds different here", "in the corner it feels narrower"). Then, if the room has doors or windows, open or close them, say out loud what you did (e.g. "I just opened the window", "I just closed the door"), and <strong>walk around the room again</strong> while describing how it sounds now. <strong>Don\'t worry if you can\'t put the change into acoustic terms</strong> - saying "it sounds the same" or "it sounds different" is perfectly fine.',
                 i12: '<strong>Talking for about 1-2 minutes is the core of the experiment.</strong> If your room description doesn\'t fill the full time, just keep talking about anything - the weather, your favorite dish, or simply read aloud from this page. The important thing is to keep speaking naturally.',
-                iGreeting: 'When you call, you will first hear a <strong>standard mailbox greeting</strong>. That is expected - you have reached the right number. Wait until the greeting has finished, then start speaking.',
-                i13: 'Once you have read and understood all of the above, <strong>call the following number</strong> to leave your first voicemail: <a class="phone" href="tel:+4915757780673">+49 15757780673</a>After hanging up, move to the next room and call the same number again.',
+                iGreeting: '☎️ <strong>When you call, you will first hear a standard mailbox greeting</strong>, e.g. <q>The person you are trying to reach is not available …</q>. That is expected - you have reached the right number. <strong>Wait until the greeting has finished, then start speaking.</strong>',
+                i13: 'Once you have read and understood all of the above, <strong>call the following number</strong> to leave your first voicemail: <a class="phone" href="tel:+4915757780673">+49 15757780673</a>',
+                i14: 'After hanging up, move to the next room and call the same number again.',
                 instructionsExamplesHint: '↑ See the example voicemails in the introduction at the top of the page.',
                 surveyRedeem: 'Redeem Survey Code with one click:',
                 privacyRetention5: '<strong>Raffle entries</strong> (email address, phone hash): deleted once the winners have been drawn and notified and the prizes handed over. To have your entry deleted sooner, write to <a href="mailto:v.hock@marinom.de">v.hock@marinom.de</a>.',
@@ -1017,8 +1025,9 @@
                 i10: 'Beschreiben Sie <strong>weitere Merkmale</strong>, die Ihnen auffallen - Möbel, Fenster, Vorhänge, Geräte usw.',
                 i11: '<strong>Gehen Sie nach der Raumbeschreibung im Raum umher und hören Sie selbst hin - bemerken Sie Stellen, an denen sich die Akustik verändert?</strong> Probieren Sie z. B. eine Position nahe einer Wand, in einer Ecke, in der Mitte des Raums oder dicht an einer harten Oberfläche, und <strong>erzählen Sie dabei, was Sie tun und was Sie hören</strong> (z. B. „Ich gehe jetzt zur Wand - hier klingt es anders“, „in der Ecke wirkt es enger“). Falls der Raum Türen oder Fenster hat, öffnen oder schließen Sie diese anschließend, sagen Sie laut, was Sie gemacht haben (z. B. „Ich habe gerade das Fenster geöffnet“, „Ich habe gerade die Tür geschlossen“), und <strong>gehen Sie noch einmal im Raum umher</strong>, während Sie beschreiben, wie es jetzt klingt. <strong>Es ist völlig in Ordnung, wenn Sie die Veränderung nicht akustisch genau beschreiben können</strong> - „klingt gleich“ oder „klingt anders“ reicht völlig aus.',
                 i12: '<strong>Etwa 1-2 Minuten zu sprechen ist der Kern des Experiments.</strong> Wenn Ihre Raumbeschreibung die Zeit nicht füllt, sprechen Sie einfach über etwas anderes weiter. Das Wetter, Ihr Lieblingsgericht, oder lesen Sie einfach laut von dieser Seite vor. Wichtig ist, natürlich weiterzusprechen.',
-                iGreeting: 'Wenn Sie anrufen, hören Sie zunächst eine <strong>Standard-Mailbox-Ansage</strong>. Das ist so vorgesehen - Sie sind unter der richtigen Nummer. Warten Sie, bis die Ansage beendet ist, und beginnen Sie dann zu sprechen.',
-                i13: 'Sobald Sie alle obigen Punkte gelesen und verstanden haben, <strong>rufen Sie die folgende Nummer an</strong>, um Ihre erste Mailbox-Nachricht zu hinterlassen: <a class="phone" href="tel:+4915757780673">+49 15757780673</a>Legen Sie danach auf, gehen Sie in den nächsten Raum und rufen Sie dieselbe Nummer erneut an.',
+                iGreeting: '☎️ <strong>Wenn Sie anrufen, hören Sie zunächst eine Standard-Mailbox-Ansage</strong>, z. B. <q>Der gewünschte Gesprächspartner ist zurzeit nicht erreichbar …</q>. Das ist so vorgesehen - Sie sind unter der richtigen Nummer. <strong>Warten Sie, bis die Ansage beendet ist, und beginnen Sie dann zu sprechen.</strong>',
+                i13: 'Sobald Sie alle obigen Punkte gelesen und verstanden haben, <strong>rufen Sie die folgende Nummer an</strong>, um Ihre erste Mailbox-Nachricht zu hinterlassen: <a class="phone" href="tel:+4915757780673">+49 15757780673</a>',
+                i14: 'Legen Sie danach auf, gehen Sie in den nächsten Raum und rufen Sie dieselbe Nummer erneut an.',
                 instructionsExamplesHint: '↑ Beispiele für Mailbox-Nachrichten finden Sie in der Einführung am Anfang der Seite.',
                 surveyRedeem: 'Survey Code mit einem Klick einlösen:',
                 privacyRetention5: '<strong>Gewinnspiel-Einträge</strong> (E-Mail-Adresse, Telefon-Hash): werden gelöscht, sobald die Gewinner gezogen und benachrichtigt und die Gewinne übergeben wurden. Für eine frühere Löschung schreiben Sie an <a href="mailto:v.hock@marinom.de">v.hock@marinom.de</a>.',
