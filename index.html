@@ -283,7 +283,7 @@
         .raffle-box .participate-btn { margin-bottom: 1rem; }
         .survey-box a { color: inherit; }
         .survey-link {
-            display: block; margin-top: .4rem; padding: .45rem .85rem;
+            display: block; margin: .4rem 0; padding: .45rem .85rem;
             background: var(--surface); border: 1px solid var(--ok-line); border-radius: 8px;
             font-size: .92rem; font-weight: 600; color: var(--navy-700); overflow-wrap: anywhere;
         }
@@ -583,7 +583,8 @@
                 <button type="button" id="finishedBtn" class="participate-btn" data-i18n="finishedButton">Finished</button>
                 <p id="finishedWarning" class="finish-warning" role="alert" data-i18n="finishedTooEarly">Please ensure that you have provided at least 5 minutes of recordings.</p>
                 <div id="surveyCodeBox" class="survey-box" role="status" aria-live="polite">
-                    <p><span data-i18n="surveyRedeem">Redeem Survey Code with one click:</span><br><a id="surveyLink" class="survey-link" target="_blank" rel="noopener noreferrer"></a></p>
+                    <p><strong>SurveyCircle</strong><br><span data-i18n="surveyRedeem">Redeem Survey Code with one click:</span><br><a id="surveyLink" class="survey-link" target="_blank" rel="noopener noreferrer"></a></p>
+                    <p><strong>SurveySwap</strong><br><span data-i18n="surveySwapGoTo">Go to:</span><a id="surveySwapLink" class="survey-link" target="_blank" rel="noopener noreferrer"></a><span data-i18n="surveySwapManual">Or enter the code manually:</span> <strong id="surveySwapCode"></strong></p>
                 </div>
 
                 <form id="raffleForm" class="raffle-box">
@@ -858,6 +859,8 @@
                 i14: 'After hanging up, move to the next room and call the same number again.',
                 instructionsExamplesHint: '↑ See the example voicemails in the introduction at the top of the page.',
                 surveyRedeem: 'Redeem Survey Code with one click:',
+                surveySwapGoTo: 'Go to:',
+                surveySwapManual: 'Or enter the code manually:',
                 privacyRetention5: '<strong>Raffle entries</strong> (email address, phone hash): deleted once the winners have been drawn and notified and the prizes handed over. To have your entry deleted sooner, write to <a href="mailto:v.hock@marinom.de">v.hock@marinom.de</a>.',
                 privacyPurpose4: '<strong>Raffle</strong> (verifying via the hash that you took part, drawing the winners and notifying them by email): based on Art. 6 (1)(b) GDPR, as processing is necessary to carry out the raffle you entered.',
                 privacyData6: '<strong>Raffle (optional):</strong> your email address and a keyed hash of the phone number you called from (the number itself is not stored), plus the time of entry and the interface language.',
@@ -1040,6 +1043,8 @@
                 i14: 'Legen Sie danach auf, gehen Sie in den nächsten Raum und rufen Sie dieselbe Nummer erneut an.',
                 instructionsExamplesHint: '↑ Beispiele für Mailbox-Nachrichten finden Sie in der Einführung am Anfang der Seite.',
                 surveyRedeem: 'Survey Code mit einem Klick einlösen:',
+                surveySwapGoTo: 'Öffnen Sie:',
+                surveySwapManual: 'Oder geben Sie den Code manuell ein:',
                 privacyRetention5: '<strong>Gewinnspiel-Einträge</strong> (E-Mail-Adresse, Telefon-Hash): werden gelöscht, sobald die Gewinner gezogen und benachrichtigt und die Gewinne übergeben wurden. Für eine frühere Löschung schreiben Sie an <a href="mailto:v.hock@marinom.de">v.hock@marinom.de</a>.',
                 privacyPurpose4: '<strong>Gewinnspiel</strong> (Überprüfung der Teilnahme anhand des Hashs, Ziehung und Benachrichtigung der Gewinner per E-Mail): Grundlage ist Art. 6 Abs. 1 lit. b DSGVO, da die Verarbeitung zur Durchführung des Gewinnspiels erforderlich ist, an dem Sie teilnehmen.',
                 privacyData6: '<strong>Gewinnspiel (optional):</strong> Ihre E-Mail-Adresse und ein Hash mit geheimem Schlüssel der Telefonnummer, von der Sie angerufen haben (die Nummer selbst wird nicht gespeichert), sowie der Zeitpunkt der Teilnahme und die Oberflächensprache.',
@@ -1233,8 +1238,11 @@
             }
         }
 
-        // SurveyCircle reward code, shown as a one-click redeem link (surveycircle.com/<code>) after "Finished".
-        const SURVEY_CODE = '1AXX-LTWW-GE8N-2HBX';
+        // Survey-exchange reward codes, shown after "Finished":
+        // SurveyCircle as a one-click redeem link (surveycircle.com/<code>),
+        // SurveySwap as a link (surveyswap.io/sr/<code>) plus the code for manual entry.
+        const SURVEY_CIRCLE_CODE = '1AXX-LTWW-GE8N-2HBX';
+        const SURVEY_SWAP_CODE = 'QJDM-WKA5-HRG8';
         // Clicking "Finished" sooner than this after "Participate" shows a warning instead of the code.
         const MIN_FINISH_DELAY_MS = 60 * 1000;
         let participatedAt = null;
@@ -1249,10 +1257,15 @@
             }
 
             warningEl.style.display = 'none';
-            const surveyUrl = `https://www.surveycircle.com/${SURVEY_CODE}`;
+            const surveyUrl = `https://www.surveycircle.com/${SURVEY_CIRCLE_CODE}`;
             const surveyLink = document.getElementById('surveyLink');
             surveyLink.href = surveyUrl;
             surveyLink.textContent = surveyUrl;
+            const swapUrl = `https://surveyswap.io/sr/${SURVEY_SWAP_CODE}`;
+            const swapLink = document.getElementById('surveySwapLink');
+            swapLink.href = swapUrl;
+            swapLink.textContent = swapUrl;
+            document.getElementById('surveySwapCode').textContent = SURVEY_SWAP_CODE;
             surveyBox.style.display = 'block';
             document.getElementById('raffleForm').style.display = 'block';
             this.style.display = 'none';
