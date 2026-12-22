@@ -1,5 +1,5 @@
 <!DOCTYPE html>
-<html lang="de">
+<html lang="en">
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
@@ -377,8 +377,8 @@
     </div>
 
     <div class="lang-toggle" role="group" aria-label="Language switcher">
-        <button type="button" class="lang-btn" data-lang="en" aria-pressed="false">English</button>
-        <button type="button" class="lang-btn active" data-lang="de" aria-pressed="true">Deutsch</button>
+        <button type="button" class="lang-btn active" data-lang="en" aria-pressed="true">English</button>
+        <button type="button" class="lang-btn" data-lang="de" aria-pressed="false">Deutsch</button>
     </div>
 
     <div class="site-header">
@@ -802,10 +802,15 @@
     <script>
         // Single source of truth for the number participants call.
         // Texts use {{PHONE}} (display) and {{PHONE_TEL}} (tel: link) as placeholders.
+        // German shows the national format; every other language the international (+49) one.
         const VOICEMAIL_NUMBER = '01525 3123 558';
-        const fillPhone = html => html
-            .replaceAll('{{PHONE_TEL}}', VOICEMAIL_NUMBER.replace(/\s+/g, ''))
-            .replaceAll('{{PHONE}}', VOICEMAIL_NUMBER);
+        const VOICEMAIL_NUMBER_INTL = VOICEMAIL_NUMBER.replace(/^0/, '+49 ');
+        const fillPhone = (html, lang) => {
+            const display = lang === 'de' ? VOICEMAIL_NUMBER : VOICEMAIL_NUMBER_INTL;
+            return html
+                .replaceAll('{{PHONE_TEL}}', display.replace(/\s+/g, ''))
+                .replaceAll('{{PHONE}}', display);
+        };
 
         const translations = {
             en: {
@@ -1189,7 +1194,7 @@
                 if (!dict[key]) return;
                 // SVG nodes (illustration labels) take plain text, not parsed HTML
                 if (el.ownerSVGElement) el.textContent = dict[key];
-                else el.innerHTML = fillPhone(dict[key]);
+                else el.innerHTML = fillPhone(dict[key], lang);
             });
 
             document.querySelectorAll('[data-i18n-placeholder]').forEach(el => {
@@ -1565,7 +1570,7 @@
         // Run once on initial load (in case the page is opened directly with a hash).
         window.addEventListener('load', openLegalFromHash);
 
-        applyLanguage('de');
+        applyLanguage('en');
     </script>
 </body>
 </html>
